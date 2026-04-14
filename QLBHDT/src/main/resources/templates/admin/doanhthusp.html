@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{/admin/ADhome:: view(~{::title}, ~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Doanh thu Sản phẩm</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<section class="container mt-4">
+    <h1 class="text-center text-primary">Báo cáo Doanh thu Sản phẩm</h1>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover mt-4">
+            <thead class="table-success">
+                <tr>
+                    <th>Mã Sản Phẩm</th>
+                    <th>Tên Sản Phẩm</th>
+                    <th>Ngày Bán</th>
+                    <th>Số Lượng Bán</th>
+                    <th>Tổng Doanh Thu</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SP001</td>
+                    <td>Laptop ABC</td>
+                    <td>01/10/2023</td>
+                    <td>10</td>
+                    <td>25,000,000 VNĐ</td>
+                </tr>
+                <tr>
+                    <td>SP002</td>
+                    <td>PC Gaming XYZ</td>
+                    <td>02/10/2023</td>
+                    <td>5</td>
+                    <td>15,000,000 VNĐ</td>
+                </tr>
+                <tr>
+                    <td>SP003</td>
+                    <td>Chuột Không Dây</td>
+                    <td>03/10/2023</td>
+                    <td>20</td>
+                    <td>4,000,000 VNĐ</td>
+                </tr>
+                <tr>
+                    <td>SP004</td>
+                    <td>Bàn Phím Cơ</td>
+                    <td>04/10/2023</td>
+                    <td>15</td>
+                    <td>6,000,000 VNĐ</td>
+                </tr>
+                <tr>
+                    <td>SP005</td>
+                    <td>Màn Hình 24 inch</td>
+                    <td>05/10/2023</td>
+                    <td>8</td>
+                    <td>12,000,000 VNĐ</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

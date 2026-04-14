@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{/admin/ADhome::view(~{::title}, ~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body class="bg-light">
+<section class="container py-4">
+    <div class="row">
+        <!-- Form nhập sản phẩm -->
+        <div class="col-md-4">
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h2 class="fs-5 fw-bold mb-3">Thông tin sản phẩm</h2>
+                <form id="product-form" th:object="${sanPhamMoi}" method="post" enctype="multipart/form-data">
+                    <div class="mb-3" th:if="${error}">
+                        <div class="alert alert-danger" th:text="${error}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mã sản phẩm</label>
+                        <input type="text" class="form-control" th:field="*{ma}" placeholder="Nhập mã sản phẩm">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tên sản phẩm</label>
+                        <input type="text" class="form-control" th:field="*{tensp}" placeholder="Nhập tên sản phẩm">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Giá sản phẩm</label>
+                        <input type="number" class="form-control" th:field="*{giasp}" placeholder="Nhập giá sản phẩm">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Thương hiệu</label>
+                        <input type="text" class="form-control" th:field="*{thuonghieu}" placeholder="Nhập thương hiệu">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Số lượng</label>
+                        <input type="number" class="form-control" th:field="*{soluong}" placeholder="Nhập số lượng">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Thông số kỹ thuật</label>
+                        <textarea class="form-control" th:field="*{tskt}" placeholder="Nhập thông số kỹ thuật"></textarea>
+                    </div>
+                    <div class="mb-3">
+					    <label class="form-label"><i class="fas fa-image me-2"></i> Hình ảnh</label>
+					    <input type="file" class="form-control" name="file" accept="image/*">
+					    
+					    <div th:if="${sanPhamMoi?.hinhanh != null}">
+					        <img th:src="@{'/Picture/' + ${sanPhamMoi.hinhanh}}" alt="Ảnh hiện tại" width="100">
+					        <p>Tên ảnh: <span th:text="${sanPhamMoi.hinhanh}"></span></p>
+					    </div>
+					</div>
+                    <div class="mb-3">
+                        <label class="form-label">Trạng thái</label>
+                        <select class="form-control" th:field="*{trangthai}">
+                            <option value="true">Đang bán</option>
+                            <option value="false">Ngừng bán</option>
+                        </select>
+                    </div>
+                    <div class="d-flex justify-content-end mt-3">
+                        <button type="submit" class="btn btn-success me-2" formaction="/qlsp/add">Thêm</button>
+                        <button type="submit" class="btn btn-warning me-2" formaction="/qlsp/update">Sửa</button>
+                        <button type="submit" class="btn btn-danger me-2" formaction="/qlsp/delete" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?');">Xóa</button>
+                        <a th:href="@{/qlsp}" class="btn btn-secondary">Làm mới</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Bảng danh sách sản phẩm -->
+        <div class="col-md-8">
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h2 class="fs-4 fw-bold mb-3">Danh sách sản phẩm</h2>
+                <table class="table table-striped table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Mã</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Thương hiệu</th>
+                            <th>Số lượng</th>
+                            <th>Hình ảnh</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="sanpham : ${danhSachSanPham}">
+                            <td th:text="${sanpham.ma}"></td>
+                            <td th:text="${sanpham.tensp}"></td>
+                            <td th:text="${sanpham.giasp}"></td>
+                            <td th:text="${sanpham.thuonghieu}"></td>
+                            <td th:text="${sanpham.soluong}"></td>
+                            <td>
+                                <img th:if="${sanpham.hinhanh}" th:src="@{'/Picture/' + ${sanpham.hinhanh}}" width="50">
+                                <span th:if="${sanpham.hinhanh == null}">Không có ảnh</span>
+                            </td>
+                            <td th:text="${sanpham.trangthai} ? 'Đang bán' : 'Ngừng bán'"></td>
+                            <td>
+                                <a th:href="@{'/qlsp/edit/' + ${sanpham.ma}}" class="btn btn-warning btn-sm">Sửa</a>
+                                <a th:href="@{'/qlsp/delete/' + ${sanpham.ma}}" class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này không?');">Xóa</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

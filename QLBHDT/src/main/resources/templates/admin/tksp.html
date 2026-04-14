@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thống kê Sản Phẩm</title>
+    <style>
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center;">Thống kê Sản Phẩm</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Mã</th>
+                <th>Tên Sản Phẩm</th>
+                <th>Giá</th>
+                <th>Tổng Doanh Thu</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="sp : ${thongKeList}">
+                <td th:text="${sp[0]}"></td>
+                <td th:text="${sp[1]}"></td>
+                <td th:text="${#numbers.formatDecimal(sp[2], 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${#numbers.formatDecimal(sp[3], 0, 'COMMA', 0, 'POINT')}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

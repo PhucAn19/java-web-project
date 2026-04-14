@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:fragment="view(title, section)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}"></title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- MENU HEADER -->
+    <header class="navbar navbar-light bg-light border-bottom">
+        <div class="container-fluid d-flex align-items-center">
+            <a class="navbar-brand fs-3 fw-bold me-auto" href="/userhome">LOGO</a>
+            <form class="d-flex flex-grow-1 justify-content-center">
+                <input class="form-control w-75" type="search" placeholder="Bạn muốn tìm gì?" aria-label="Search">
+            </form>
+            <div id="user-menu" class="d-flex ms-auto">
+                <!-- Cart button always visible -->
+                <button class="btn btn-outline-secondary me-2" onclick="window.location.href='/giohang'">
+                    <i class="fas fa-shopping-cart"></i> Giỏ Hàng
+                </button>
+                <!-- Show login button if not logged in -->
+                <div th:unless="${isLoggedIn}">
+                    <button class="btn btn-warning fw-bold" onclick="window.location.href='/dangnhap'">
+                        <i class="fas fa-user"></i> Đăng Nhập
+                    </button>
+                </div>
+                <!-- Show dropdown if logged in -->
+                <div th:if="${isLoggedIn}" class="dropdown">
+                    <button class="btn btn-warning dropdown-toggle fw-bold" type="button" id="userDropdown" 
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user"></i> <span th:text="${username}"></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                       
+                        <li><a class="dropdown-item" href="/tttk">Thông tin tài khoản</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="/logout">Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung trang home -->
+    <main>
+        <section th:replace="${section}">CONTENT</section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center bg-dark text-white py-3 mt-4">
+        © 2025 HOAXUANSTORE. All Rights Reserved. |
+        <a href="#" class="text-warning">Chính sách bảo mật</a> |
+        <a href="#" class="text-warning">Điều khoản sử dụng</a>
+    </footer>
+
+    <!-- Bootstrap Script -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

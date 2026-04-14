@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{/user/index :: view('Doi mat khau', ~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đổi mật khẩu</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #fff;
+            color: #333;
+        }
+        .change-password-container {
+            max-width: 400px;
+            margin: 50px auto;
+        }
+        .change-password-card {
+            border-radius: 10px;
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(255, 193, 7, 0.2);
+            border: 2px solid #ffc107;
+        }
+        .change-password-title {
+            font-size: 1.5rem;
+            color: #ffc107;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .form-control {
+            font-size: 0.95rem;
+            padding: 10px;
+            border: 1px solid #ffc107;
+            background-color: #fff;
+            color: #333;
+        }
+        .form-control::placeholder {
+            color: #aaa;
+        }
+        .btn-primary {
+            background-color: #ffc107;
+            border: none;
+            color: black;
+            font-weight: bold;
+        }
+        .btn-primary:hover {
+            background-color: #e6ac00;
+        }
+    </style>
+</head>
+<body>
+    <div class="change-password-container">
+        <div class="change-password-card">
+            <h3 class="change-password-title">Đổi mật khẩu</h3>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Nhập mật khẩu mới:</label>
+                <input type="password" id="password" class="form-control" placeholder="Nhập mật khẩu mới">
+            </div>
+
+            <div class="mb-3">
+                <label for="repassword" class="form-label">Nhập lại mật khẩu mới:</label>
+                <input type="password" id="repassword" class="form-control" placeholder="Nhập lại mật khẩu mới">
+            </div>
+
+            <div class="d-grid">
+                <button id="confirmButton" class="btn btn-primary">Xác nhận</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('confirmButton').addEventListener('click', function() {
+            const password = document.getElementById('password').value.trim();
+            const repassword = document.getElementById('repassword').value.trim();
+
+            if (!password || !repassword) {
+                alert('Vui lòng nhập đầy đủ thông tin!');
+                return;
+            }
+
+            if (password !== repassword) {
+                alert('Mật khẩu nhập lại không khớp!');
+                return;
+            }
+
+            alert('Đổi mật khẩu thành công!');
+            window.location.href = '/login';
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

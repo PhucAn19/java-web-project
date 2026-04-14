@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{/user/index :: view('Chi tiet san pham', ~{::section})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<section>
+    <main>
+        <div class="container">
+            <div class="row">
+                <!-- Hình ảnh sản phẩm -->
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-body p-0">
+                            <img th:src="@{'/Picture/' + ${sanPham.hinhanh}}" alt="Hình ảnh sản phẩm"
+                                 style="width: 100%; height: 400px; object-fit: cover;"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thông tin sản phẩm -->
+                <div class="col-md-6">
+                    <h2 class="fw-bold" th:text="${sanPham.tensp}"></h2>
+                    <p class="text-muted" th:text="'Mã sản phẩm: ' + ${sanPham.ma}"></p>
+                    <!-- <h4 class="text-danger" th:text="'Giá: ' + ${sanPham.giasp} + ' VNĐ'"></h4> -->
+                    <p class="text-danger fw-bold" th:text="${#numbers.formatDecimal(sanPham.giasp, 0, 'COMMA', 0, 'POINT')} + 'VND'"></p>
+                    <h5 class="text-primary">Thông số kỹ thuật</h5>
+                    <p th:text="${sanPham.tskt}"></p>  <!-- Thông số kỹ thuật -->
+
+                    <!-- Form thêm sản phẩm vào giỏ hàng -->
+                    <form th:action="@{/giohang/them}" method="post">
+                        <input type="hidden" name="id" th:value="${sanPham.ma}" />
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label">Số lượng:</label>
+                            <input type="number" id="quantity" name="quantity" class="form-control" value="1" min="1"
+                                   th:max="${sanPham.soluong}" required />
+                        </div>
+                        <button th:if="${sanPham.soluong > 0 and sanPham.trangthai}" type="submit" class="btn btn-primary">
+                            Thêm vào giỏ hàng
+                        </button>
+                    </form>
+
+                    <!-- Hiển thị khi sản phẩm hết hàng hoặc ngừng bán -->
+                    <button th:if="${sanPham.soluong == 0}" class="btn btn-secondary" disabled>Đã hết hàng</button>
+                    <button th:if="${sanPham.trangthai == false}" class="btn btn-secondary" disabled>Đã ngừng bán</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- Bootstrap Script -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
